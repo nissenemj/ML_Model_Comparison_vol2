@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(cp:*)",
+      "WebFetch(domain:sotkanet.fi)",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(python:*)",
+      "Bash(dir:*)",
+      "Bash(jupyter nbconvert:*)",
+      "Bash(ls -la \"C:\\\\Users\\\\nisse\\\\LAB\\\\Seminaarityö\\\\.claude\\\\agents\"\" 2>/dev/null || echo \"Kansio ei löytynyt \")",
+      "Bash(ls:*)",
+      "Bash(findstr:*)",
+      "Bash(pip install:*)",
+      "Bash(git remote add:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nAdd ML model comparison notebooks for healthcare service demand forecasting\n\n- ML_Model_Comparison.ipynb: Initial model comparison\n- ML_Model_Comparison_vol2.ipynb: Extended analysis with 10 models\n- ML_Model_Comparison_report.html: HTML report with results\n\nKey findings:\n- Ridge regression best model \\(R²=0.987, RMSE=0.023\\)\n- Friedman test confirms statistical significance \\(p<0.001\\)\n- SHAP analysis reveals rolling mean as top predictor\n\n🤖 Generated with [Claude Code]\\(https://claude.com/claude-code\\)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git push:*)",
+      "Bash(git restore:*)",
+      "Bash(git commit:*)",
+      "Bash(git init:*)"
+    ]
+  }
+}

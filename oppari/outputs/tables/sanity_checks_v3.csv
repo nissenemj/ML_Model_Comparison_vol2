@@ -1,0 +1,6 @@
+test,R2
+global_shuffle_ridge,-0.007366585245010149
+global_shuffle_naive,-1.6781541723271332
+naive_regional,0.09574277452018631
+ridge_lag1_only,0.5256807658249638
+ridge_full_model,0.22173096350544216
