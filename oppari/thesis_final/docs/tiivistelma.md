@@ -23,7 +23,7 @@ Lisäksi tunnistettiin neljä yllättävää muuttujaa, jotka paransivat ennuste
 
 Alueelliset ennusteet vuosille 2024–2026 osoittavat merkittäviä eroja hyvinvointialueiden välillä. Ennusteet ovat suuntaa-antavia, sillä HVA-aggregointi perustuu osittaiseen kunta-mappaukseen (237/396 kuntaa, 60 % kattavuus).
 
-Tutkimus osoittaa, että erikoissairaanhoidon palvelukäyttöä voidaan ennustaa kohtuullisella tarkkuudella. Luotettavaan ennakointiin ei tarvita raskaita tekoälyjärjestelmiä – laadukas historiadata ja robusti tilastollinen perusmalli riittävät.
+Tutkimus osoittaa, että erikoissairaanhoidon palvelukäyttöä voidaan ennustaa kohtuullisella tarkkuudella vuositason aggregoidulla datalla (R² = 0.50). Luotettavaan ennakointiin ei tarvita raskaita tekoälyjärjestelmiä – laadukas historiadata ja robusti tilastollinen perusmalli riittävät.
 
 ---
 

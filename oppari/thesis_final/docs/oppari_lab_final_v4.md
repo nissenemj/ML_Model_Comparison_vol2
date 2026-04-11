@@ -39,7 +39,7 @@ Tutkimuksen mielenkiintoisin havainto oli, että yksinkertaisin malli suoriutui 
 
 Alueelliset ennusteet vuosille 2024–2026 osoittavat merkittäviä eroja hyvinvointialueiden välillä. Ennusteet ovat suuntaa-antavia, sillä HVA-aggregointi perustuu osittaiseen kunta-mappaukseen (237/395 kuntaa, 60 % kattavuus).
 
-Tutkimus osoittaa, että erikoissairaanhoidon palvelukäyttöä voidaan ennustaa kohtuullisella tarkkuudella. Luotettavaan ennakointiin ei tarvita raskaita tekoälyjärjestelmiä – laadukas historiadata ja robusti tilastollinen perusmalli riittävät.
+Tutkimus osoittaa, että erikoissairaanhoidon palvelukäyttöä voidaan ennustaa kohtuullisella tarkkuudella vuositason aggregoidulla datalla (R² = 0.50). Luotettavaan ennakointiin ei tarvita raskaita tekoälyjärjestelmiä – laadukas historiadata ja robusti tilastollinen perusmalli riittävät.
 
 ---
 
@@ -70,7 +70,7 @@ The most interesting finding was that the simplest model performed best. Ridge r
 
 Regional forecasts for 2024–2026 indicate significant differences between wellbeing services counties. Forecasts are indicative, as HVA-level aggregation is based on partial municipality mapping (237/395 municipalities, 60% coverage).
 
-The study demonstrates that specialized healthcare service utilization can be predicted with reasonable accuracy. Reliable forecasting does not require complex AI systems – quality historical data and a robust statistical baseline model are sufficient.
+The study demonstrates that specialized healthcare service utilization can be predicted with reasonable accuracy using annual aggregated data (R² = 0.50). Reliable forecasting does not require complex AI systems – quality historical data and a robust statistical baseline model are sufficient.
 
 ---
 
@@ -386,7 +386,17 @@ Terveydenhuollon palvelutarpeen arvioinnissa käytetään klassista NEED-DEMAND-
 
 **SUPPLY (Tarjonta)**: Käytettävissä olevat palvelut. Tarjonta voi indusoida kysyntää (tarjontaindusoitu kysyntä) – palveluiden saatavuus lisää niiden käyttöä.
 
-### 2.3.2 Tarveindikaattorit
+### 2.3.2 Andersen-Newmanin behavioraalinen malli
+
+Bradshaw'n tarvekategorioita täydentää Andersen ja Newman (1973) kehittämä behavioraalinen malli, joka selittää palvelukäyttöä kolmen tekijäryhmän kautta:
+
+1. **Predisponoivat tekijät**: Ikä, sukupuoli, koulutus ja asenteet, jotka luovat taipumuksen palvelujen käyttöön
+2. **Mahdollistavat tekijät**: Palvelujen saatavuus, taloudellinen asema ja vakuutusturva, jotka mahdollistavat tai estävät hoitoon hakeutumisen
+3. **Koettu tarve**: Yksilön oma arvio terveydentilastaan, joka on vahvin yksittäinen palvelukäytön ennustaja
+
+Malli on relevantti tälle tutkimukselle, koska se selittää miksi palvelukäyttö (demand) eroaa palvelutarpeesta (need): mahdollistavat tekijät suodattavat tarpeen ilmaistuksi kysynnäksi. Tämä on erityisen merkittävää kunta-aineistossa, jossa palvelujen saatavuus vaihtelee alueittain.
+
+### 2.3.3 Tarveindikaattorit
 
 Palvelutarpeen arvioinnissa käytetään useita indikaattoreita:
 
@@ -399,7 +409,7 @@ Palvelutarpeen arvioinnissa käytetään useita indikaattoreita:
 | **Huoltosuhde** | (0-14 + 65+) / 15-64 | Korkeampi = enemmän huollettavia |
 | **Kuolleisuus** | Kuolemat / 100 000 as | Korreloi sairastavuuden kanssa |
 
-### 2.3.3 Alueelliset erot
+### 2.3.4 Alueelliset erot
 
 Suomessa on merkittäviä alueellisia eroja terveydessä ja palvelutarpeessa:
 
@@ -414,6 +424,8 @@ Suomessa on merkittäviä alueellisia eroja terveydessä ja palvelutarpeessa:
 | Pohjois-Karjala | 118 (erittäin korkea) | 116 |
 | Lappi | 108 | 95 |
 | **Koko maa** | **100** | **92** |
+
+**Lähde:** THL Sotkanet 2023. Sairastavuusindeksi on ikävakioitu (koko maa = 100). ESH-käyttö: Sotkanet ID 1257.
 
 Alueelliset erot selittyvät useiden tekijöiden yhteisvaikutuksella: ikärakenne, elintavat, sosioekonominen asema, perimä ja valikoiva muuttoliike.
 
@@ -802,7 +814,7 @@ Toteutus seurasi CRISP-DM -prosessimallia:
 5. **Tulkinta**: SHAP-analyysi
 6. **Ennusteet**: Iteratiivinen generointi 2024–2026
 
-Koodi on saatavilla projektin GitHub-repositoriossa täydellisine dokumentaatioineen.
+Tutkimuksen toistettavuuden varmistamiseksi kaikki koodi, data ja tulosteet on saatavilla projektin GitHub-repositoriossa (https://github.com/nissenemj/ML_Model_Comparison_vol2). Repositorio sisältää Jupyter-notebookin (ESH_Palvelutarve_Final.ipynb), riippuvuusmäärittelyn ja tulostetiedostot.
 
 \newpage
 
@@ -1144,7 +1156,7 @@ Ridge-mallin kertoimet (β₁ = 0.80, β₀ = 24.26) ansaitsevat syvempää tulk
 
 2. **Institutionaalinen jähkeys**: Terveydenhuollon kapasiteetti (henkilöstö, tilat, laitteet) muuttuu hitaasti. Alueen ESH-käyttö heijastaa paitsi väestön terveystarpeita, myös palvelujärjestelmän tarjontakapasiteettia – Roemerin lain mukaisesti tarjonta voi indusoida kysyntää (Roemer 1961).
 
-3. **Regressio kohti keskiarvoa**: Galtonin (1886) kuvaama tilastollinen ilmiö, jossa ääriarvot sisältävät mittausvirhettä ja satunnaisvaihtelua, jotka eivät toistu seuraavana vuonna. Osa korkean ESH-käytön vuosista heijastaa satunnaisia epidemiavuosia tai raportointieroja, ei pysyvää tason muutosta.
+3. **Regressio kohti keskiarvoa**: On syytä erottaa kaksi mekanismia. *Mean reversion* viittaa stationaarisen AR(1)-prosessin ominaisuuteen, jossa ääriarvot palautuvat pitkän aikavälin tasapainotasoon — tämä on ESH-käytön todellinen dynamiikka, jonka Ridge-mallin β₁ = 0.80 kvantifioi. *Regression to the mean* (Galton 1886) on sen sijaan tilastollinen artefakti, jossa mittausvirhe ja satunnaisvaihtelu tuottavat näennäistä palautumista. Osa korkean ESH-käytön vuosista heijastaa satunnaisia epidemiavuosia tai raportointieroja (Galtonin mekanismi), mutta Ridge-mallin systemaattinen β₁ < 1 viittaa siihen, että prosessitason mean reversion on hallitseva selitys.
 
 Nämä mekanismit ovat teoreettisesti yhdenmukaisia Bradshaw'n (1972) tarvehierarkian kanssa: normatiivinen tarve (väestön terveydentila) muuttuu hitaasti, ilmaistu tarve (palvelujen käyttö) seuraa normatiivista tarvetta viiveellä, ja koettu tarve vaihtelee yksilötasolla mutta aggregoituu vakaaksi aluetason keskiarvoksi.
 
@@ -1229,6 +1241,12 @@ Yhdeksän vuoden aikasarja (2015–2023) on lyhyt aikasarjamalleille. Erityisest
 ### 6.4.6 HVA-ennusteiden kattavuus
 
 HVA-aggregointi perustuu 237/395 kunnan mappaukseen (60 % kattavuus), mikä vinouttaa alueellisia ennusteita. Puuttuvat kunnat eivät jakaudu satunnaisesti – ne ovat todennäköisimmin pieniä kuntia, joiden vaikutus väestöpainotettuun keskiarvoon on rajallinen mutta systemaattinen.
+
+### 6.4.7 Eettiset näkökohdat ennusteiden käytössä
+
+Ennustemallien käyttö resurssien kohdentamisessa herättää eettisiä kysymyksiä, joita on syytä tarkastella. Malli, joka ennustaa matalan käytön alueiden ESH-käytön nousua (esim. Itä-Uusimaa +30 %), voi ohjata resurssien lisäystä sinne. Jos matala lähtötaso heijastaa palvelujen alikäyttöä (Andersen & Newman 1973), resurssien lisäys on eettisesti perusteltua. Jos se sen sijaan heijastaa väestön parempaa terveydentilaa, resurssien siirto voi olla tehotonta.
+
+Vastaavasti korkean käytön alueiden laskuennuste (esim. Ahvenanmaa -16 %) voi johtaa resurssien leikkauksiin, vaikka todellinen palvelutarve ei ole alentunut — lasku voi johtua mean reversion -mekanismista, ei terveyden parantumisesta. Ennustemallia tulisi käyttää päätöksenteon tukena yhdessä kliinisen ja alueellisen asiantuntemuksen kanssa, ei ainoana resurssien kohdentamisen perusteena.
 
 ## 6.5 Jatkotutkimusehdotukset
 

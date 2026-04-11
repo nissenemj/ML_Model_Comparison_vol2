@@ -23,7 +23,7 @@ Additionally, four surprising variables were identified that improved predictive
 
 Regional forecasts for 2024–2026 indicate significant differences between wellbeing services counties. Forecasts are indicative, as HVA-level aggregation is based on partial municipality mapping (237/396 municipalities, 60% coverage).
 
-The study demonstrates that specialized healthcare service utilization can be predicted with reasonable accuracy. Reliable forecasting does not require complex AI systems – quality historical data and a robust statistical baseline model are sufficient.
+The study demonstrates that specialized healthcare service utilization can be predicted with reasonable accuracy using annual aggregated data (R² = 0.50). Reliable forecasting does not require complex AI systems – quality historical data and a robust statistical baseline model are sufficient.
 
 ---
 
