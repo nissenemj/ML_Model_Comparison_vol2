@@ -1,5 +1,5 @@
 Testi,R2,Odotettu,Status
-Global shuffle (Ridge),-0.0016166128747681751,~0,OK
+Global shuffle (Ridge),-0.0015160689397437199,~0,OK
 Naive_Regional,0.4493041440827124,-,-
 Ridge_Lag1,0.4979349213094409,-,-
 Ridge_Full,0.405296602404298,-,-

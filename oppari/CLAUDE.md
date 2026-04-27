@@ -1,101 +1,107 @@
-# Seminaarityö: ML-pohjainen palvelutarpeen arviointi erikoissairaanhoitoon
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Projektin yleiskuvaus
 
-TVT-insinööriopintojen opinnäytetyö, jossa kehitetään koneoppimismallinnus erikoissairaanhoidon (ESH) palvelutarpeen ennustamiseen käyttäen julkisia terveysdatoja.
+TVT-insinööriopintojen opinnäytetyö: ML-pohjainen erikoissairaanhoidon (ESH) palvelutarpeen ennustaminen julkisilla terveysdatoilla.
 
-## Tavoitteet
+## Keskeiset tiedostot
 
-1. **Datan keruu**: Automaattinen lataus THL Sotkanet, Tilastokeskus ja Kela API:sta
-2. **Mallintaminen**: SARIMAX (aikasarja) + Gradient Boosting (ML) -mallien kehitys
-3. **Ennustaminen**: PTH- ja ESH-palveluiden kysynnän ennustaminen alueittain
-4. **Dokumentointi**: Tieteellinen raportointi opinnäytetyömuodossa
-
-## Teknologiapino
-
-| Kategoria | Teknologiat |
-|-----------|-------------|
-| Data | pandas, numpy, parquet, polars |
-| ML | scikit-learn, statsmodels, xgboost |
-| Visualisointi | plotly, matplotlib, seaborn |
-| Ympäristö | Jupyter, Marimo, Python 3.11+ |
-| Dokumentointi | LaTeX, Markdown, docx |
-
-## Datalähteet
-
-| API | Sisältö | Formaatti |
-|-----|---------|-----------|
-| THL Sotkanet | Terveysindikaattorit (1000+ mittaria) | JSON/CSV |
-| Tilastokeskus PxWeb | Väestö, talous, koulutus | PX-Web API |
-| Kela Avoindata | Sairausvakuutus, lääkekorvaukset | CSV/JSON |
-
-## Projektirakenne
-
-```
-Seminaarityö/
-├── CLAUDE.md              # Tämä tiedosto
-├── .claude/
-│   ├── agents/            # Erikoistuneet agentit
-│   └── commands/          # Slash-komennot
-├── skills/                # Taitopaketit
-│   ├── data-engineering/  # Datan keruu ja käsittely
-│   ├── ml-modeling/       # Koneoppimismallinnus
-│   └── healthcare-domain/ # Terveydenhuollon domain
-├── oppari/
-│   ├── Oppari_Pipeline.ipynb
-│   ├── marimo_app_runko.py
-│   ├── data/
-│   │   ├── raw/           # Parquet-välimuisti
-│   │   └── processed/     # Käsitelty data
-│   └── outputs/           # Kuvat, taulukot
-└── docs/                  # Opinnäytetyödokumentit
-```
-
-## Agentit
-
-| Agentti | Rooli |
-|---------|-------|
-| data-engineer | API-integraatiot, datan laatu, ETL-putket |
-| ml-scientist | Mallinnus, validointi, hyperparametrit |
-| healthcare-analyst | Terveydenhuollon domain, tulkinta |
-| thesis-writer | Tieteellinen kirjoittaminen, rakenne |
-| code-reviewer | Koodin laatu, testaus, dokumentointi |
+| Tiedosto | Kuvaus |
+|----------|--------|
+| `ESH_Palvelutarve_Final.ipynb` | **Päänotebook** - totuuslähde kaikille tuloksille |
+| `thesis_final/docs/oppari_lab_final_v4.md` | Lopullinen opinnäytetyö (markdown) |
+| `thesis_final/docs/oppari_lab_final_v4.docx` | Lopullinen opinnäytetyö (Word) |
+| `thesis_final/docs/TRUTH_TABLE.md` | Kriittiset arvot notebookista |
+| `outputs/tables/*.csv` | CV-tulokset, mallivertailu, HVA-ennusteet |
 
 ## Komennot
 
+### Notebook-suoritus
+```bash
+# Suorita notebook ja tallenna HTML
+jupyter nbconvert --to html --execute ESH_Palvelutarve_Final.ipynb
+
+# Vain HTML ilman suoritusta (säilyttää aiemmat tulokset)
+jupyter nbconvert --to html ESH_Palvelutarve_Final.ipynb
+```
+
+### Word-dokumentti markdownista
+```bash
+cd thesis_final/docs && python3 generate_word_v4.py
+```
+
+### Ympäristö
+```bash
+# Aktivoi venv
+.venv\Scripts\activate  # Windows
+
+# Riippuvuudet
+pip install pandas numpy scikit-learn xgboost lightgbm statsmodels prophet tensorflow keras shap plotly matplotlib seaborn python-docx
+```
+
+## Slash-komennot
+
 | Komento | Toiminto |
 |---------|----------|
-| `/fetch-data` | Hae uusin data API:sta |
+| `/fetch-data` | Hae data Sotkanet/Tilastokeskus API:sta |
 | `/train-model` | Kouluta ja validoi malli |
 | `/generate-report` | Luo analyysiraportti |
 | `/thesis-section` | Kirjoita opinnäytetyön osio |
 
-## Laadunvarmistus
+## Arkkitehtuuri
 
-### Datan laatu
-- Puuttuvien arvojen käsittely dokumentoitu
-- Outlier-analyysi suoritettu
-- Aikasarjojen stationaarisuus testattu
+### Datan virtaus
+```
+Sotkanet API → data/raw/*.parquet → piirre-engineering →
+→ Panel CV (5-fold) → mallivertailu → HVA-aggregointi → ennusteet
+```
 
-### Mallien validointi
-- Train/test/validation split (70/15/15)
-- Cross-validation aikasarjoille (TimeSeriesSplit)
-- Metriikat: RMSE, MAE, MAPE, R²
+### Kriittiset arvot (muista nämä!)
+- **Aineisto**: 396 kuntaa × 9 vuotta = 3 564 havaintoa, 8 mallinnuspiirrettä (7 raakaindikaattoria)
+- **CV-foldit**: test years 2018, 2019, 2020, 2021, 2022 (EI 2023)
+- **Paras malli**: Ridge Lag1 (R² = 0.498) > LSTM (0.426) > RandomForest (0.416)
+- **Shuffle-placebo**: R² = -0.0015 (ei datavuotoa)
+- **Friedman-testi**: χ² = 17.727, p = 0.038 (merkitsevä)
+- **HVA-kattavuus**: 237/396 kuntaa (60%)
 
-### Tieteellinen laatu
-- Toistettavuus (random seed, versiointi)
-- Lähteiden merkitseminen
-- Metodologian dokumentointi
+### Mallivertailun rakenne
+- **Koe A**: Täysfeature-mallit (8 piirrettä) - LSTM voittaa
+- **Koe B**: Sanity check (vain lag1) - Ridge(lag1) voittaa kaikki
+
+## Datalähteet
+
+| API | URL | Käyttö |
+|-----|-----|--------|
+| Sotkanet | `sotkanet.fi/rest/1.1/` | Terveysindikaattorit |
+| Tilastokeskus | `pxdata.stat.fi/PxWeb/api/v1/` | Väestö, talous |
+
+### Tärkeät indikaattorit
+- **1257**: ESH somaattiset hoitojaksot /1000 as (kohdemuuttuja)
+- **1560**: ESH vuodeosastohoitopäivät /1000 as
+- **1253**: ESH avohoitokäynnit /1000 as
+- **244**: Sairastavuusindeksi
+- **127**: Väestö
+
+## Koherenssivaatimus
+
+Opinnäytetyön ja notebookin on oltava koherentteja. Jos muutat notebookia:
+1. Päivitä `TRUTH_TABLE.md`
+2. Tarkista vastaavat kohdat `oppari_lab_final_v4.md`:ssä
+3. Päivitä tiivistelmä ja abstract tarvittaessa
+
+## Agentit (.claude/agents/)
+
+| Agentti | Rooli |
+|---------|-------|
+| data-engineer | API-integraatiot, ETL |
+| ml-scientist | Mallinnus, validointi |
+| healthcare-analyst | Domain-tulkinta |
+| thesis-writer | Tieteellinen kirjoittaminen |
 
 ## Eettiset näkökohdat
 
-- Käytetään vain julkista, aggregoitua dataa
+- Vain julkista, aggregoitua dataa (CC BY 4.0)
 - Ei yksilötason terveystietoja
-- Tulokset esitetään alueellisina keskiarvoina
-- Mallin rajoitukset dokumentoidaan selkeästi
-
-## Viitteet
-
-- THL Sotkanet API: https://sotkanet.fi/sotkanet/fi/ohje/rajapinta
-- Tilastokeskus API: https://stat.fi/tup/rajapintapalvelut/index.html
-- Kela Avoindata: https://www.kela.fi/avoindata
+- Mallin rajoitukset dokumentoitu (HVA 60% kattavuus)

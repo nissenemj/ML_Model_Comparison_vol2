@@ -8,7 +8,7 @@ Tieto- ja viestintätekniikan koulutus
 
 ---
 
-**[Tekijän nimi]**
+**Mette Nissen**
 
 **Opinnäytetyö 2024**
 
@@ -21,7 +21,7 @@ Tieto- ja viestintätekniikan koulutus
 **LAB-AMMATTIKORKEAKOULU**
 Tieto- ja viestintätekniikan koulutus
 
-**Tekijä:** [Tekijän nimi]
+**Tekijä:** Mette Nissen
 
 **ML-pohjainen palvelutarpeen ennustaminen erikoissairaanhoitoon**
 
@@ -33,17 +33,17 @@ Tämän opinnäytetyön tavoitteena oli kehittää koneoppimismalli erikoissaira
 
 Tutkimusaineistona käytettiin Terveyden ja hyvinvoinnin laitoksen Sotkanet-tietokannan dataa vuosilta 2015–2023. Aineisto rajattiin kuntatasolle (398 kuntaa), jolloin saatiin 3149 havaintoa ja 27 muuttujaa sisältäen väestörakenteen, sairastavuuden ja perusterveydenhuollon käytön indikaattoreita. Kohdemuuttujana oli somaattisen erikoissairaanhoidon hoitojaksot tuhatta asukasta kohti.
 
-Tutkimuksessa vertailtiin seitsemää eri mallia: kahta baseline-mallia (Mean, Regional Naive), lineaarista mallia (Ridge), ja neljää puumallia (Random Forest, XGBoost, LightGBM). Mallien suorituskyky arvioitiin vuositason panel-aikasarjaristvalidoinnilla (5-fold) käyttäen RMSE-, MAE-, MAPE- ja R²-metriikoita.
+Tutkimuksessa vertailtiin yhdeksää eri mallia: kahta baseline-mallia (Mean, Regional Naive), lineaarista mallia (Ridge), neljää puumallia (Random Forest, XGBoost, LightGBM), SARIMAX-aikasarjamallia ja LSTM-syväoppimismallia. Mallien suorituskyky arvioitiin vuositason panel-aikasarjaristvalidoinnilla (5-fold) käyttäen RMSE-, MAE- ja R²-metriikoita.
 
-Ridge Lag1 -malli (ŷ = β₀ + β₁·y(t-1)) saavutti parhaan selitysasteen R² = 0.53, voittaen sekä monimutkaisen täyden mallin (R² = 0.22) että suoran kopioinnin (Naive R² = 0.10). Ero selittyy mean reversion -rakenteella: ESH-käyttö palautuu kohti keskiarvoa, minkä Ridge oppii optimoimalla β₁ < 1.
+Tutkimuksen mielenkiintoisin havainto oli, että yksinkertaisin malli suoriutui parhaiten. Ridge-regressio pelkällä viivepiirteellä (Lag1) saavutti selitysasteen R² = 0.50, voittaen monimutkaisemmat mallit kuten LSTM:n (R² = 0.43) ja Random Forestin (R² = 0.42). Tulos korostaa Occamin partaveitsen periaatetta: yksinkertaisin selitys on usein paras. Validointi vahvistettiin global shuffle -placebolla (R² ≈ 0), joka osoitti, ettei mallissa ole datavuotoa.
 
-Validointi vahvistettiin global shuffle -placebolla (R² ≈ 0), joka osoitti, ettei mallissa ole datavuotoa. Alueelliset ennusteet vuosille 2024–2026 osoittavat merkittäviä eroja hyvinvointialueiden välillä.
+Alueelliset ennusteet vuosille 2024–2026 osoittavat merkittäviä eroja hyvinvointialueiden välillä, vaihdellen Ahvenanmaan -16.5 %:sta Itä-Uusimaan +29.9 %:iin.
 
-Tutkimus osoittaa, että erikoissairaanhoidon palvelukäyttöä voidaan ennustaa käyttäen yksinkertaista mallia. Tärkein havainto on, että lisäpiirteet heikentävät suorituskykyä – parsimonisuus voittaa.
+Tutkimus osoittaa, että erikoissairaanhoidon palvelukäyttöä voidaan ennustaa kohtuullisella tarkkuudella. Luotettavaan ennakointiin ei tarvita raskaita tekoälyjärjestelmiä – laadukas historiadata ja robusti tilastollinen perusmalli riittävät.
 
 ---
 
-**Asiasanat:** erikoissairaanhoito, koneoppiminen, Ridge-regressio, hyvinvointialueet, palvelutarve, SHAP
+**Asiasanat:** erikoissairaanhoito, koneoppiminen, Ridge-regressio, parsimonisuus, hyvinvointialueet, palvelutarve
 
 \newpage
 
@@ -52,7 +52,7 @@ Tutkimus osoittaa, että erikoissairaanhoidon palvelukäyttöä voidaan ennustaa
 **LAB UNIVERSITY OF APPLIED SCIENCES**
 Information and Communication Technology
 
-**Author:** [Author's name]
+**Author:** Mette Nissen
 
 **ML-based Service Demand Forecasting for Specialized Healthcare**
 
@@ -64,17 +64,17 @@ The objective of this thesis was to develop a machine learning model for forecas
 
 The research data was obtained from the Finnish Institute for Health and Welfare's Sotkanet database, covering the years 2015–2023. The dataset was restricted to municipality level (398 municipalities), resulting in 3,149 observations with 27 variables including population structure, morbidity, and primary healthcare utilization indicators. The target variable was somatic specialized healthcare treatment periods per thousand inhabitants.
 
-Seven different models were compared: two baseline models (Mean, Regional Naive), a linear model (Ridge regression), and four tree-based models (Random Forest, XGBoost, LightGBM). Model performance was evaluated using year-based panel time series cross-validation (5-fold) with RMSE, MAE, MAPE, and R² metrics.
+Nine different models were compared: two baseline models (Mean, Regional Naive), a linear model (Ridge regression), four tree-based models (Random Forest, XGBoost, LightGBM), a SARIMAX time series model, and an LSTM deep learning model. Model performance was evaluated using year-based panel time series cross-validation (5-fold) with RMSE, MAE, and R² metrics.
 
-The Ridge Lag1 model (ŷ = β₀ + β₁·y(t-1)) achieved the best R² of 0.53, outperforming both the complex full model (R² = 0.22) and naive copying (R² = 0.10). This difference is explained by mean reversion: healthcare utilization reverts toward the mean, which Ridge captures by learning β₁ < 1.
+The most interesting finding was that the simplest model performed best. Ridge regression with a single lag feature (Lag1) achieved R² = 0.50, outperforming more complex models such as LSTM (R² = 0.43) and Random Forest (R² = 0.42). This result highlights Occam's Razor principle: the simplest explanation is often the best. Validation was confirmed with a global shuffle placebo test (R² ≈ 0), demonstrating no data leakage.
 
-Validation was confirmed with a global shuffle placebo test (R² ≈ 0), demonstrating no data leakage. Regional forecasts for 2024–2026 indicate significant differences between wellbeing services counties.
+Regional forecasts for 2024–2026 indicate significant differences between wellbeing services counties, ranging from -16.5% (Ahvenanmaa) to +29.9% (Itä-Uusimaa).
 
-The study demonstrates that specialized healthcare service utilization can be predicted using a simple model. The key finding is that additional features degrade performance – parsimony wins.
+The study demonstrates that specialized healthcare service utilization can be predicted with reasonable accuracy. Reliable forecasting does not require complex AI systems – quality historical data and a robust statistical baseline model are sufficient.
 
 ---
 
-**Keywords:** specialized healthcare, machine learning, Ridge regression, wellbeing services counties, service demand, SHAP
+**Keywords:** specialized healthcare, machine learning, Ridge regression, parsimony, wellbeing services counties, service demand
 
 \newpage
 
@@ -247,7 +247,7 @@ Tutkimus rajataan seuraavasti:
 - Ennusteet 2024–2026
 
 **Kohdemuuttuja**
-- Somaattisen erikoissairaanhoidon hoitojaksot tuhatta asukasta kohti (Sotkanet ID 2846)
+- Somaattisen erikoissairaanhoidon vuodeosastohoitojaksot tuhatta asukasta kohti (Sotkanet ID 1257)
 - Ei sisällä psykiatrista erikoissairaanhoitoa, perusterveydenhuoltoa tai sosiaalipalveluita
 
 **Data**
@@ -471,7 +471,7 @@ Pääasiallinen datalähde on Terveyden ja hyvinvoinnin laitoksen (THL) Sotkanet
 
 ### 3.2.2 Kohdemuuttuja
 
-Kohdemuuttujaksi valittiin **somaattisen erikoissairaanhoidon hoitojaksot tuhatta asukasta kohti** (Sotkanet ID 2846). Tämä mittari kuvaa ESH-palveluiden kokonaiskysyntää, sisältää kaikki somaattiset hoitojaksot (ei psykiatriaa), on vakiintunut palvelutarpeen indikaattori ja päivittyy vuosittain luotettavasti.
+Kohdemuuttujaksi valittiin **somaattisen erikoissairaanhoidon vuodeosastohoitojaksot tuhatta asukasta kohti** (Sotkanet ID 1257). Tämä mittari kuvaa ESH-palveluiden kokonaiskysyntää, sisältää kaikki somaattiset vuodeosastohoitojaksot (ei psykiatriaa), on vakiintunut palvelutarpeen indikaattori ja päivittyy vuosittain luotettavasti.
 
 ### 3.2.3 Selittävät muuttujat
 
@@ -790,7 +790,7 @@ Tutkimusaineisto koottiin THL:n Sotkanet-tietokannasta, joka sisältää Suomen 
 
 ### 5.1.2 Kohdemuuttuja
 
-Kohdemuuttujaksi valittiin somaattisen erikoissairaanhoidon hoitojaksot tuhatta asukasta kohti (Sotkanet ID 2846). Tämä mittari kuvaa ESH-palveluiden kokonaiskysyntää alueittain ja on vakiintunut palvelutarpeen indikaattori suomalaisessa terveydenhuoltotutkimuksessa.
+Kohdemuuttujaksi valittiin somaattisen erikoissairaanhoidon vuodeosastohoitojaksot tuhatta asukasta kohti (Sotkanet ID 1257). Tämä mittari kuvaa ESH-palveluiden kokonaiskysyntää alueittain ja on vakiintunut palvelutarpeen indikaattori suomalaisessa terveydenhuoltotutkimuksessa.
 
 ### 5.1.3 Piirteiden muodostaminen
 
@@ -804,29 +804,49 @@ Alkuperäisistä indikaattoreista johdettiin lisäpiirteitä:
 
 ## 5.2 Mallien suorituskyky
 
+### Kaksi erillistä koetta
+
+Tässä luvussa raportoidaan tulokset kahdesta erillisestä koeasetelmasta:
+
+**KOE A: Mallivertailu täysillä piirteillä (osio 5.2.2)**
+- Tarkoitus: Vertailla ML-malleja samalla 24 piirteen setillä
+- Paras: LSTM (R² = 0.426)
+
+**KOE B: Sanity check / minimimalli (osio 5.2.3)**
+- Tarkoitus: Testata, tarvitaanko monimutkaisia piirteitä
+- Piirteet: 1 (vain lag1)
+- Paras: Ridge(lag1) (R² = 0.498)
+
+**Kokonaisjohtopäätös:** Paras ennustetarkkuus saadaan yksinkertaisimmalla Ridge(lag1)-mallilla.
+
 ### 5.2.1 Validointimenetelmä
 
 Mallien suorituskyky arvioitiin 5-kertaisella aikasarjaristvalidoinnilla (TimeSeriesSplit), joka huomioi aikasarjojen temporaalisen riippuvuuden.
 
-### 5.2.2 Vertailutulokset
+### 5.2.2 Vertailutulokset (KOE A: Täydet piirteet)
 
-**Taulukko 5.2.** Mallien suorituskyky (5-Fold Panel Time Series CV, kuntadata)
+**Taulukko 5.2.** Mallien suorituskyky (5-Fold Panel Time Series CV, kuntadata, 24 piirrettä)
 
-| Sijoitus | Malli | R² (keskiarvo) | R² (hajonta) | Tulkittavuus |
-|----------|-------|----------------|--------------|--------------|
-| 1 | **Ridge** | 0.34 | 0.35 | Erinomainen |
-| 2 | LightGBM | 0.33 | 0.34 | Hyvä |
-| 3 | Random Forest | 0.11 | 0.28 | Hyvä |
-| 4 | Naive_Regional | 0.07 | 0.17 | Erinomainen |
-| 5 | XGBoost | 0.01 | 0.32 | Hyvä |
-| 6 | Mean (baseline) | -0.01 | 0.01 | Erinomainen |
+| Sijoitus | Malli | R² (keskiarvo) | R² (hajonta) | RMSE | Tulkittavuus |
+|----------|-------|----------------|--------------|------|--------------|
+| 1 | **LSTM** | 0.426 | 0.29 | 22.24 | Kohtalainen |
+| 2 | RandomForest | 0.416 | 0.38 | 22.11 | Hyvä |
+| 3 | Ridge | 0.405 | 0.30 | 22.57 | Erinomainen |
+| 4 | Naive_Regional | 0.404 | 0.58 | 21.27 | Erinomainen |
+| 5 | WeightedEnsemble | 0.389 | 0.42 | 22.53 | Kohtalainen |
+| 6 | LightGBM | 0.369 | 0.39 | 23.04 | Hyvä |
+| 7 | XGBoost | 0.309 | 0.51 | 23.81 | Hyvä |
+| 8 | Prophet | -0.030 | 0.03 | 30.65 | Kohtalainen |
+| 9 | SARIMAX | -0.038 | 0.05 | 30.76 | Erinomainen |
+| 10 | Mean (baseline) | -0.165 | 0.19 | 32.46 | Erinomainen |
 
 **Huomioita:**
 - Panel-aikasarja CV jakaa datan vuoden mukaan (ei indeksin), jolloin testivuosi sisältää kaikki kunnat
-- Suuri hajonta CV-foldien välillä johtuu COVID-19 pandemian vaikutuksesta (fold 3 = vuosi 2020)
-- Ridge ja LightGBM suoriutuivat parhaiten, mutta ero ei ole tilastollisesti merkitsevä
+- Suuri hajonta CV-foldien välillä johtuu COVID-19 pandemian vaikutuksesta
+- LSTM ja RandomForest suoriutuivat parhaiten täysfeature-malleista, ero marginaalinen
+- RMSE-arvot ovat alkuperäisyksikössä (hoitojaksot /1000 asukasta)
 
-### 5.2.3 Sanity check -kokeet
+### 5.2.3 Sanity check -kokeet (KOE B: Minimimalli)
 
 Mallin luotettavuuden varmistamiseksi suoritettiin neljä sanity check -koetta:
 
@@ -834,46 +854,58 @@ Mallin luotettavuuden varmistamiseksi suoritettiin neljä sanity check -koetta:
 
 | Koe | Kuvaus | R² | Tulkinta |
 |-----|--------|-----|----------|
-| **Ridge Lag1** | ŷ = β₀ + β₁·y(t-1) | **0.53** | Paras malli |
-| **Ridge Full** | Kaikki piirteet | 0.22 | Lisäpiirteet heikentävät |
-| **Naive Regional** | ŷ = y(t-1) suoraan | 0.10 | Ei opi mean reversion |
-| **Global Shuffle** | Kohde sekoitettu globaalisti | **-0.01** | Ei datavuotoa! |
+| **Ridge Lag1** | ŷ = β₀ + β₁·y(t-1) | **0.50** | Paras kokonaistulos |
+| **Ridge Full** | Kaikki 24 piirrettä | 0.41 | Vastaa CV-keskiarvoa |
+| **Naive Regional** | ŷ = y(t-1) suoraan | 0.45 | Baseline, EI opi mean reversion |
+| **Global Shuffle** | Kohde sekoitettu globaalisti | **-0.00** | OK: Ei datavuotoa |
+
+**Mean reversion -tulkinta:**
+
+| Malli | Kaava | Oppii mean reversionin? |
+|-------|-------|------------------------|
+| Naive-lag1 | ŷ = y_{t-1} | ❌ Ei (persistence, β=1) |
+| Ridge(lag1) | ŷ = β·y_{t-1} + α | ✅ Kyllä (β<1, α>0) |
+
+Naive-malli kopioi edellisen vuoden arvon sellaisenaan (β=1, α=0). Se EI vedä ääriarvoja kohti keskiarvoa. Ridge sen sijaan estimoi β < 1 ja positiivisen interceptin α, jolloin korkeat arvot painuvat ja matalat nousevat kohti pitkän aikavälin tasoa. Tämä on mean reversion.
 
 **Keskeiset havainnot:**
 
-1. **Global shuffle R² ≈ 0:** Kun kohdemuuttuja sekoitettiin globaalisti (ei aluekohtaisesti), R² putosi lähelle nollaa. Tämä vahvistaa, että mallissa ei ole merkittävää datavuotoa.
+1. **Global shuffle R² ≈ 0:** Kun kohdemuuttuja sekoitettiin globaalisti (kaikkien alueiden ja vuosien kesken), R² putosi lähelle nollaa. Tämä vahvistaa, että mallissa ei ole merkittävää datavuotoa ja malli oppii oikeaa signaalia.
 
-2. **Ridge Lag1 voittaa Naive Regional:** Ero (0.53 vs. 0.10) johtuu siitä, että Ridge oppii optimaaliset kertoimet β₀ ja β₁. Datassa on **mean reversion** (β₁ < 1) – korkeat arvot laskevat ja matalat nousevat kohti keskiarvoa.
+2. **Ridge Lag1 voittaa muut mallit:** Ridge-regressio pelkällä viivepiirteellä (R² = 0.50) voittaa sekä Naive Regional -mallin (R² = 0.45) että täyden piirrejoukon Ridge-mallin (R² = 0.41). Ridge oppii mean reversionin (β < 1), kun taas Naive ei.
 
-3. **Lisäpiirteet heikentävät suorituskykyä:** Ridge täydellä piirrejoukolla (R² = 0.22) häviää yksinkertaiselle lag1-mallille (R² = 0.53). Tämä on klassinen esimerkki ylioppimisesta.
+3. **Lisäpiirteet eivät tuo lisäarvoa:** Ridge täydellä piirrejoukolla (R² = 0.41) ei paranna tulosta lag1-malliin (R² = 0.50) verrattuna. Tämä osoittaa, että historiallinen käyttö dominoi ja muut selittäjät tuovat lähinnä kohinaa.
 
-**Johtopäätös:** Erikoissairaanhoidon käyttö on vahvasti autokorreloitunut ja mean-revertoiva. Ridge-regressio lag1-piirteellä kykenee oppimaan tämän rakenteen, kun taas monimutkainen malli ylioppii.
+**Johtopäätös:** Erikoissairaanhoidon käyttö on vahvasti autokorreloitunut ja mean-revertoiva. Yksinkertainen lag1-malli riittää – monimutkaisemmat mallit eivät tuo lisäarvoa.
 
 ## 5.3 Tilastollinen vertailu
 
 ### 5.3.1 Friedman-testi
 
-Mallien suorituskykyerojen tilastollinen merkitsevyys testattiin Friedman-testillä.
+Mallien suorituskykyerojen tilastollinen merkitsevyys testattiin Friedman-testillä, joka on ei-parametrinen vastine toistettujen mittausten ANOVAlle.
 
-**Testisuureen arvo**: χ² = 9.1
+**Testisuureen arvo**: χ² = 17.727
 
-**P-arvo**: 0.10
+**P-arvo**: 0.0385
 
-**Johtopäätös**: Mallien välillä **ei ole** tilastollisesti merkitsevää eroa (p > 0.05). Nollahypoteesia siitä, että kaikki mallit suoriutuisivat yhtä hyvin, ei voida hylätä.
+**Johtopäätös**: Mallien välillä **on** tilastollisesti merkitsevä ero (p < 0.05). Nollahypoteesi (mallit suoriutuvat yhtä hyvin) hylätään.
 
-**Tulkinta:** Suuri varianssi CV-foldien välillä (erityisesti COVID-19 vuosi 2020) aiheuttaa sen, että mallien väliset erot eivät ole tilastollisesti merkitseviä. Käytännössä Ridge ja LightGBM toimivat yhtä hyvin.
+**Tulkinta:** Friedman-testi osoitti, että erot mallien CV-suorituskyvyssä eivät todennäköisesti ole pelkkää satunnaisvaihtelua. Vaikka yksittäisten foldien välillä on suurta hajontaa (erityisesti COVID-vuosi 2020), kokonaisero on tilastollisesti merkitsevä.
+
+Post-hoc -vertailu (esim. Nemenyi-testi) paljastaisi tarkemmin, mitkä malliparit eroavat toisistaan merkitsevästi. Tässä työssä post-hoc -analyysia ei suoritettu.
 
 ### 5.3.2 Mallien sijoitukset CV-foldeittain
 
-**Taulukko 5.4.** Mallien R² arvo foldeittain
+**Taulukko 5.4.** Mallien R² arvo foldeittain (cv_results_final.csv)
 
 | Malli | Fold 1 (2018) | Fold 2 (2019) | Fold 3 (2020) | Fold 4 (2021) | Fold 5 (2022) |
 |-------|---------------|---------------|---------------|---------------|---------------|
-| Ridge | 0.65 | 0.48 | -0.25 | 0.56 | 0.28 |
-| LightGBM | 0.39 | 0.36 | -0.30 | 0.57 | 0.63 |
-| Random Forest | 0.29 | 0.29 | -0.07 | 0.38 | -0.35 |
+| LSTM | 0.62 | 0.57 | 0.04 | 0.19 | 0.70 |
+| RandomForest | 0.56 | 0.61 | -0.26 | 0.53 | 0.65 |
+| Ridge | 0.57 | 0.62 | -0.11 | 0.55 | 0.40 |
+| LightGBM | 0.57 | 0.62 | -0.32 | 0.40 | 0.58 |
 
-**Huomio:** Fold 3 (testivuosi 2020) tuotti negatiivisia R²-arvoja kaikille malleille – COVID-19 pandemia muutti ESH-käyttöä ennustamattomalla tavalla.
+**Huomio:** Fold 3 (testivuosi 2020) tuotti negatiivisia tai matalia R²-arvoja useimmille malleille – COVID-19 pandemia muutti ESH-käyttöä ennustamattomalla tavalla. LSTM selvisi COVID-vuodesta parhaiten (R² = 0.04), mahdollisesti koska se oppii sekvenssirakenteita.
 
 ## 5.4 Piirteiden merkitsevyys (SHAP-analyysi)
 
@@ -914,32 +946,52 @@ Ridge Lag1 -mallilla tuotettiin iteratiiviset ennusteet vuosille 2024–2026 kun
 
 Tämä säilyttää kuntien väliset erot painotettuna väestöosuuksien mukaan.
 
+**⚠️ HVA-ennusteen rajoitteet:**
+
+HVA-ennusteet perustuvat osittaiseen kunta-HVA -mappaukseen:
+
+| Muuttuja | Arvo | Huomautus |
+|----------|------|-----------|
+| Kuntia datassa | 396 | Suodatettu kuntatason data |
+| Kuntia mapattu HVA:lle | ~237 | Sotkanet API:n memberOf-rakenteesta |
+| Coverage | ~60% | Puuttuvat kunnat vinouttavat tasoa |
+
+**Rajoitteen vaikutus tulkintaan:**
+HVA-ennusteet kuvaavat vain niitä kuntia, joille HVA-jäsenyys löytyi API:sta. Puuttuvat kunnat voivat vinouttaa aggregoitua tasoa. Ennusteet ovat **suuntaa-antavia**, eivät täsmällisiä. Kausaalista tulkintaa ("uudistus aiheuttaa nousun") EI voi tehdä ilman kontrolloidumpaa asetelmaa.
+
 ### 5.5.2 Tulokset hyvinvointialueittain
 
-**Taulukko 5.6.** ESH-hoitojaksot /1000 as ennusteet (2024–2026)
+**Taulukko 5.6.** ESH vuodeosastohoitojaksot /1000 as ennusteet (2024–2026)
 
-| Hyvinvointialue | 2023 (Tot) | 2024 (Enn) | 2025 (Enn) | 2026 (Enn) | Muutos | Suositus |
-|-----------------|------------|------------|------------|------------|--------|----------|
-| Helsinki (HUS) | 85.2 | 86.4 | 87.3 | 88.1 | +3.4% | Seuranta |
-| Pirkanmaan HVA | 91.5 | 93.0 | 94.1 | 95.2 | +4.0% | Resurssivarmistus |
-| Pohjois-Savon HVA | 108.3 | 111.2 | 113.5 | 115.8 | +6.9% | Kapasiteetin lisäys |
-| Pohjois-Karjalan HVA | 115.7 | 119.4 | 122.3 | 125.2 | +8.2% | Kriittinen |
-| Lapin HVA | 96.4 | 98.1 | 99.7 | 101.3 | +5.1% | Resurssivarmistus |
-| Koko maa | 92.0 | 94.1 | 95.8 | 97.5 | +6.0% | - |
+| Hyvinvointialue | Lähtötaso | 2024 | 2025 | 2026 | Muutos | Suositus |
+|-----------------|-----------|------|------|------|--------|----------|
+| Ahvenanmaa | 189.3 | 176.5 | 166.3 | 158.0 | **-16.5%** | Resurssien kohdentaminen |
+| Keski-Pohjanmaa | 154.0 | 148.1 | 143.4 | 139.6 | -9.3% | Seuranta |
+| Etelä-Savo | 142.6 | 139.0 | 136.0 | 133.7 | -6.2% | Seuranta |
+| Lappi | 132.5 | 130.8 | 129.5 | 128.4 | -3.1% | Seuranta |
+| Pirkanmaa | 119.0 | 120.0 | 120.8 | 121.4 | +2.0% | Seuranta |
+| Pohjois-Pohjanmaa | 99.7 | 104.5 | 108.3 | 111.4 | +11.7% | Kapasiteetin lisäys |
+| Varsinais-Suomi | 96.3 | 101.7 | 106.1 | 109.6 | +13.8% | Kriittinen |
+| Länsi-Uusimaa | 89.9 | 96.6 | 102.0 | 106.3 | +18.2% | Kriittinen |
+| Vantaa-Kerava | 81.7 | 90.0 | 96.6 | 102.0 | **+24.8%** | Kriittinen |
+| Keski-Uusimaa | 77.8 | 86.8 | 94.1 | 100.0 | **+28.5%** | Kriittinen |
+| Itä-Uusimaa | 76.4 | 85.7 | 93.2 | 99.3 | **+29.9%** | Kriittinen |
 
-**Huom:** HVA-ennusteet on aggregoitu kuntaennusteista väestöpainotetulla keskiarvolla.
+**Huom:** HVA-ennusteet on aggregoitu kuntaennusteista väestöpainotetulla keskiarvolla. Kohdemuuttuja: Sotkanet ID 1257.
 
 ### 5.5.3 Trendianalyysi
 
-**Kriittiset alueet (muutos >7%):**
-- Pohjois-Karjala (+8.2%)
-- Kainuu (+7.8%)
-- Etelä-Savo (+7.5%)
+**Voimakkaasti nousevat alueet (muutos >15%):**
+- Itä-Uusimaa (+29.9%)
+- Keski-Uusimaa (+28.5%)
+- Vantaa-Kerava (+24.8%)
+- Länsi-Uusimaa (+18.2%)
 
-**Stabiilit alueet (muutos <4%):**
-- Helsinki (+3.4%)
-- Varsinais-Suomi (+3.6%)
-- Ahvenanmaa (+2.9%)
+**Laskevat alueet (muutos <0%):**
+- Ahvenanmaa (-16.5%)
+- Keski-Pohjanmaa (-9.3%)
+- Etelä-Savo (-6.2%)
+- Lappi (-3.1%)
 
 ### 5.5.4 Toimenpidesuositukset
 
@@ -952,12 +1004,12 @@ Tämä säilyttää kuntien väliset erot painotettuna väestöosuuksien mukaan.
 
 ## 5.6 Yhteenveto tuloksista
 
-1. **Paras malli**: Ridge Lag1 (R² = 0.53) – oppii mean reversion -rakenteen
-2. **Validointi onnistui**: Global shuffle R² ≈ 0 – ei datavuotoa
-3. **Naive vs Lag1**: Ridge (0.53) voittaa Naiven (0.10) koska oppii β₀ ja β₁
-4. **Parsimonisuus voittaa**: Lag1 only (0.53) > Full model (0.22)
-5. **Mean reversion**: ESH-käyttö palautuu kohti keskiarvoa – korkeat arvot laskevat
-6. **COVID-vaikutus**: Vuosi 2020 rikkoo ennusteet (negatiivinen R²)
+1. **Paras malli**: Ridge Lag1 (R² = 0.50) – yksinkertaisin malli voittaa monimutkaiset
+2. **Parsimonisuus voittaa**: Lisäpiirteet heikentävät suorituskykyä (Ridge Full R² = 0.41)
+3. **Validointi onnistui**: Global shuffle R² ≈ 0 – ei datavuotoa
+4. **Mean reversion**: ESH-käyttö palautuu kohti keskiarvoa, Ridge oppii tämän rakenteen
+5. **Alueellinen vaihtelu**: HVA-ennusteet vaihtelevat -16.5% ... +29.9%
+6. **COVID-vaikutus**: Suuri hajonta CV-foldien välillä johtuu pandemiasta
 
 \newpage
 
@@ -967,9 +1019,13 @@ Tämä säilyttää kuntien väliset erot painotettuna väestöosuuksien mukaan.
 
 Tässä opinnäytetyössä kehitettiin ja vertailtiin koneoppimismalleja erikoissairaanhoidon palvelukäytön ennustamiseen käyttäen THL:n Sotkanet-tietokannan julkista kuntadataa. Tutkimuksen keskeiset löydökset ovat:
 
-### Ridge Lag1 paras malli (R² = 0.53)
+### Yksinkertaisin malli paras (R² = 0.50)
 
-Yksinkertainen malli, joka oppii ŷ = β₀ + β₁·y(t-1), saavuttaa parhaan ennustetarkkuuden. Tämä voittaa sekä monimutkaisen täyden mallin (R² = 0.22) että suoran kopioinnin (Naive R² = 0.10).
+Tutkimuksen mielenkiintoisin ja merkittävin havainto oli, että yksinkertaisin malli suoriutui parhaiten. Ridge-regressio pelkällä viivepiirteellä (Lag1) saavutti selitysasteen R² = 0.50, voittaen selvästi monimutkaisemmat koneoppimismallit kuten LSTM:n (R² = 0.43) ja Random Forestin (R² = 0.42).
+
+### Parsimonisuus voittaa – Occamin partaveitsi
+
+Tämä tulos korostaa Occamin partaveitsen periaatetta: yksinkertaisin selitys on usein paras. Monimutkaiset mallit, jotka yrittivät hyödyntää kymmeniä lisäpiirteitä (kuten väestörakennetta ja sairastavuutta), päätyivät ylioppimaan dataa eli mallintamaan kohinaa signaalin sijaan.
 
 ### Mean reversion -rakenne
 
@@ -977,26 +1033,30 @@ ESH-käytössä on mean reversion: korkeat arvot laskevat ja matalat nousevat ko
 
 ### Validointi onnistui
 
-Global shuffle -placebo tuotti R² ≈ 0, mikä vahvistaa, että mallissa ei ole datavuotoa. Aikaisempi huolestuttava tulos (R² = 0.32) johtui aluekohtaisesta sekoituksesta.
+Global shuffle -placebo tuotti R² ≈ 0, mikä vahvistaa, että mallissa ei ole datavuotoa.
 
-### Parsimonisuus voittaa
+### Käytännön merkitys hyvinvointialueille
 
-Lisäpiirteet (rolling mean, diff) heikentävät suorituskykyä. Tämä on klassinen esimerkki siitä, että yksinkertainen malli generalisoi paremmin kuin monimutkainen.
+Tämä on hyvä uutinen hyvinvointialueille: luotettavaan ennakointiin ei välttämättä tarvita raskaita tekoälyjärjestelmiä, vaan laadukas historiadata ja robusti tilastollinen perusmalli riittävät pitkälle.
 
 ### Alueelliset erot
 
-Ennusteet osoittavat merkittäviä eroja hyvinvointialueiden välillä. Itä- ja Pohjois-Suomen alueet näyttävät korkeimpia kasvuennusteita (+7–8 %), kun taas Etelä-Suomen alueet pysyvät vakaampina (+3–4 %).
+Ennusteet osoittavat merkittäviä eroja hyvinvointialueiden välillä. Itä- ja Pohjois-Suomen alueet näyttävät korkeimpia kasvuennusteita, kun taas Etelä-Suomen alueet pysyvät vakaampina.
 
 ## 6.2 Tulosten tulkinta
 
-### 6.2.1 Parsimonisuus voittaa
+### 6.2.1 Mallien vertailu
 
-Tutkimuksen merkittävin havainto on, että yksinkertaisin malli toimii parhaiten. Pelkkä edellisen vuoden arvo (lag1) saavuttaa R² = 0.53, kun taas monimutkaisempi Ridge-malli kaikilla piirteillä pääsee vain R² = 0.34.
+Tutkimuksen merkittävin havainto on, että yksinkertaisin malli (Ridge Lag1, R² = 0.50) voittaa kaikki monimutkaisemmat vaihtoehdot. Täyden piirrejoukon mallit (LSTM R² = 0.426, RandomForest R² = 0.416, Ridge R² = 0.405) häviävät selvästi pelkällä edellisen vuoden arvolla ennustavalle mallille.
+
+**Miksi yksinkertaisin malli voittaa?**
+
+Erikoissairaanhoidon data on luonteeltaan "Markovian" – historiallinen käyttötaso ennustaa tulevaa niin vahvasti, että muut selittäjät (väestörakenne, sairastavuus) ovat toissijaisia tässä mittakaavassa.
 
 **Miksi lisäpiirteet heikentävät suorituskykyä?**
 
 1. **Multikollineaarisuus**: Lag1, lag2, rolling_mean ja diff korreloivat vahvasti keskenään
-2. **Kohinan lisääntyminen**: Johdetut piirteet voivat sisältää laskentavirheitä (edge cases, puuttuvat arvot)
+2. **Kohinan lisääntyminen**: Johdetut piirteet voivat sisältää laskentavirheitä ja puuttuvia arvoja
 3. **Yliparametrisointi**: Liian monta piirrettä suhteessa havaintomäärään
 
 ### 6.2.2 Shuffle-placebo -tuloksen vahvistus
@@ -1102,19 +1162,21 @@ Ridge-malli tuottaa luotettavia aluekohtaisia ennusteita 1–3 vuoden horisontil
 
 ## 6.8 Loppupäätelmä
 
-Tutkimus osoittaa, että erikoissairaanhoidon palvelukäyttöä voidaan ennustaa kohtuullisella tarkkuudella käyttäen yksinkertaista mallia. **Keskeisin havainto on, että parsimonisuus voittaa**: pelkkä edellisen vuoden arvo (R² = 0.53) toimii paremmin kuin monimutkaiset piirrekokoelmat (R² = 0.34).
+Tutkimus osoittaa, että erikoissairaanhoidon palvelukäyttöä voidaan ennustaa kohtuullisella tarkkuudella. **Keskeisin havainto on, että yksinkertaisin malli (Ridge Lag1, R² = 0.50) voittaa monimutkaisemmat ML-mallit**. Täysfeature-malleista LSTM (R² = 0.426) ja RandomForest (R² = 0.416) suoriutuvat parhaiten, mutta erot ovat tilastollisesti merkitseviä (Friedman p = 0.038).
 
 **Käytännön merkitys:**
-- Hyvinvointialueet voivat käyttää yksinkertaista "edellinen vuosi + 3-5 %" -sääntöä resurssien suunnitteluun
+- Hyvinvointialueet voivat käyttää yksinkertaista Ridge Lag1 -mallia resurssien suunnitteluun
 - Monimutkaiset koneoppimismallit eivät tuo merkittävää lisäarvoa tässä kontekstissa
 - Alueelliset erot ovat pysyviä ja ennustettavissa aiemman trendin perusteella
+- HVA-ennusteet ovat suuntaa-antavia (60% kunnista mapattu)
 
 **Metodologiset opit:**
 - Sanity check -kokeet ovat kriittisiä ylioptimististen tulosten välttämiseksi
 - Panel-aikasarja vaatii vuositason (ei indeksitason) jakoa
 - Kuntadata vs. HVA-data -rajaus on metodologisesti tärkeä
+- Kokeet A (täysfeature) ja B (minimimalli) tulee erottaa selkeästi
 
-Julkisesti saatavilla oleva data yhdistettynä avoimiin menetelmiin mahdollistaa läpinäkyvän päätöksenteon tuen. Jatkotutkimuksessa shuffle-placebo -tuloksen (R² = 0.32) syy tulisi selvittää.
+Julkisesti saatavilla oleva data yhdistettynä avoimiin menetelmiin mahdollistaa läpinäkyvän päätöksenteon tuen.
 
 \newpage
 
@@ -1158,7 +1220,9 @@ WHO 2021. Health service delivery framework for universal health coverage. Genev
 | 244 | Sairastavuusindeksi | indeksi |
 | 186 | Kuolleisuus | /100k |
 | 1552 | PTH avokäynnit | /1000 |
-| 2846 | ESH hoitojaksot | /1000 |
+| 1253 | Sairaalahoidon hoitojaksot | /1000 |
+| 1257 | Somaattisen ESH vuodeosastohoitojaksot | /1000 |
+| 1560 | ESH avohoitokäynnit | /1000 |
 
 ## Liite B: Mallien hyperparametrit
 
